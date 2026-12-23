@@ -1,0 +1,32 @@
+:root{--ink:#14213d;--muted:#56627a;--bg:#eef1f6;--card:#fff;--line:#cdd4e0;--blue:#2447d8;--good:#0f7a55;--bad:#b42338}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding:2rem 1rem}
+main{max-width:1040px;margin:auto;display:grid;grid-template-columns:1fr 340px;gap:1.5rem 2rem;align-items:start}
+header{grid-column:1/-1}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;line-height:1.1}
+header p,#note,.ends,dt{color:var(--muted)}
+.samples{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:.45rem .9rem}
+button:hover{border-color:var(--blue)}
+form{background:var(--card);border-radius:14px;padding:1.5rem}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.75rem}
+legend{font-weight:700;font-size:1.15rem;margin-bottom:.75rem}
+label{font-size:.9rem;font-weight:500}
+input,select{display:block;width:100%;margin-top:.3rem;font:inherit;font-size:1rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{width:100%;background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;padding:.8rem}
+.primary:disabled{opacity:.6;cursor:wait}
+aside{position:sticky;top:1rem;background:var(--ink);color:#fff;border-radius:14px;padding:1.5rem}
+aside #note,aside .ends,aside dt{color:#b9c3da}
+#percent{font-size:4.5rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.scale{position:relative;height:14px;background:#2f3d5e;border-radius:7px}
+#fill{height:100%;width:0;border-radius:7px;background:#8ea2ff;transition:width .8s ease,background .3s}
+#mark{position:absolute;top:-7px;bottom:-7px;width:3px;background:#fff}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;margin:.6rem 0 1rem}
+dl{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #2f3d5e;margin-top:1.25rem;padding-top:1rem}
+aside.low #fill{background:#3fd29b} aside.low #verdict{color:#3fd29b}
+aside.high #fill{background:#ff7a8a} aside.high #verdict{color:#ff7a8a}
+aside.stale{opacity:.65}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{position:static}}
+@media(max-width:480px){fieldset{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
